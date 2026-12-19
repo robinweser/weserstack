@@ -17,6 +17,8 @@ import capitalize from '@/utils/capitalize'
 
 import { baseUrl } from '@/data/meta'
 
+export const dynamic = 'force-static'
+
 export const metadata: Metadata = {
   title: 'WeserStack',
   description:

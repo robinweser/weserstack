@@ -1,7 +1,5 @@
 import { codeToHtml } from 'shiki'
 
-import useMode from '@/hooks/useMode'
-
 import './shiki.css'
 
 type Props = {

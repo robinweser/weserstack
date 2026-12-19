@@ -1,4 +1,3 @@
-'use server'
 import matter from 'gray-matter'
 import { compileMDX } from 'next-mdx-remote/rsc'
 import { createElement } from 'react'

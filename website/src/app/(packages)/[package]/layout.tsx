@@ -19,6 +19,14 @@ type Props = {
     package: string
   }>
 }
+
+export const dynamic = 'force-static'
+
+export async function generateStaticParams() {
+  const packages = await getAllPackages()
+  return packages.map((packageName) => ({ package: packageName }))
+}
+
 export default async function Layout({
   params,
   children,

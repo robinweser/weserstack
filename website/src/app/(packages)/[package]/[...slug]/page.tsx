@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation'
+
 import Box from '@/components/system/Box'
 import Heading from '@/components/markdown/Heading'
 import Headings from '@/components/Headings'
@@ -23,6 +25,10 @@ type Params = {
 type Props = {
   params: Promise<Params>
 }
+
+export const dynamic = 'force-static'
+export const dynamicParams = false
+
 export async function generateMetadata({ params }: Props) {
   const { package: packageName, slug } = await params
 
@@ -30,7 +36,7 @@ export async function generateMetadata({ params }: Props) {
   const [error, data] = await getPageById(path)
 
   if (error !== null) {
-    return
+    notFound()
   }
 
   const url = baseUrl + '/' + path
@@ -66,7 +72,7 @@ export default async function Page({ params }: Props) {
   const packages = await getAllPackages()
 
   if (error !== null) {
-    return <Box>Error loading page</Box>
+    notFound()
   }
 
   const { meta, content, headings } = data

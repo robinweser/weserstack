@@ -6,6 +6,8 @@ import getPageStructure, { T_PageStructureItem } from '@/utils/getPageStructure'
 
 const staticPages = [['', 1, 'monthly']]
 
+export const dynamic = 'force-static'
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const packages = await getAllPackages()
 
